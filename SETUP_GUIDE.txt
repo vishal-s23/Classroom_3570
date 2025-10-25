@@ -1,0 +1,178 @@
+========================================
+VIRTUAL CLASSROOM - QUICK SETUP GUIDE
+========================================
+
+STEP 1: OPEN THE PROJECT
+-------------------------
+1. Open Unity Hub
+2. Click "Open" or "Add"
+3. Navigate to: C:\Users\Student\Classroom_3570
+4. Select the folder and click "Open"
+5. Wait for Unity to load the project
+
+STEP 2: OPEN THE SCENE
+-----------------------
+Option A - New Scene (Recommended):
+1. In Unity, look at the bottom panel (Project window)
+2. Navigate to: Assets > Scenes
+3. Double-click "VirtualClassroom.unity"
+
+Option B - Existing Scene:
+1. Double-click "SampleScene.unity"
+2. Follow the manual setup steps below
+
+STEP 3: MANUAL SETUP (Only if using SampleScene)
+-------------------------------------------------
+If you opened VirtualClassroom.unity, skip to Step 4.
+
+For SampleScene.unity:
+1. Right-click in Hierarchy > Create Empty
+2. Name it "ClassroomManager"
+3. In Inspector, click "Add Component"
+4. Search for "ClassroomManager" and add it
+
+5. Right-click in Hierarchy > Create Empty
+6. Name it "UIManager"
+7. Add Component > Search "ClassroomUIManager"
+
+8. Right-click in Hierarchy > 3D Object > Capsule
+9. Rename to "Player"
+10. Add Component > "Character Controller"
+11. Add Component > "FirstPersonController"
+12. Select Main Camera in Hierarchy
+13. Drag it onto Player to make it a child
+14. Set Camera position to (0, 1.6, 0)
+
+STEP 4: CONFIGURE SCRIPTS
+--------------------------
+1. Select "ClassroomManager" in Hierarchy
+2. In Inspector, you'll see the ClassroomManager component
+3. Optional: Drag your classroom FBX model to "Classroom Model" field
+4. Leave other fields empty (they auto-populate)
+
+STEP 5: PLAY THE SCENE
+-----------------------
+1. Click the Play button (▶) at the top center
+2. Wait for the classroom to generate
+3. You should see:
+   - A classroom environment
+   - Three colored avatars with name tags
+   - You can move around
+
+STEP 6: TEST INTERACTIONS
+--------------------------
+1. Use WASD to move toward an avatar
+2. When you get close, you'll see "Press E to interact"
+3. Press E to open the question panel
+4. Type a question like:
+   - "hello"
+   - "what is algebra"
+   - "what is physics"
+   - "help"
+5. Click "Ask" or press Enter
+6. Read the avatar's response
+7. Press "Close" or Escape to exit
+
+CONTROLS REFERENCE
+------------------
+Movement:
+- W/A/S/D - Move forward/left/back/right
+- Mouse - Look around
+- Shift - Run
+- Space - Jump
+- Ctrl - Move down (if flying)
+
+Interaction:
+- E - Talk to avatar (when near)
+- Enter - Submit question
+- Escape - Close panel / Toggle cursor
+
+TROUBLESHOOTING
+---------------
+Problem: "Script not found" errors
+Solution: 
+- Go to Assets > Scripts folder
+- Check that all .cs files are present:
+  * AIAvatar.cs
+  * ClassroomManager.cs
+  * ClassroomUIManager.cs
+  * FirstPersonController.cs
+
+Problem: Can't see avatars
+Solution:
+- Make sure ClassroomManager is in the scene
+- Check Inspector - script should be enabled (checkbox)
+- Click Play and wait a few seconds
+
+Problem: Can't move camera
+Solution:
+- Press Escape to lock cursor
+- Check Player has FirstPersonController script
+- Make sure Camera is child of Player
+
+Problem: UI doesn't appear
+Solution:
+- Check UIManager exists in scene
+- Press E when very close to an avatar (within 5 units)
+- Look for "Press E to interact" message at bottom
+
+Problem: Questions don't work
+Solution:
+- Make sure you clicked in the input field
+- Try simple questions: "hello", "help", "hi"
+- Check Console window (Window > General > Console) for errors
+
+CUSTOMIZATION TIPS
+------------------
+1. Change Avatar Colors:
+   - Select ClassroomManager
+   - Expand "Avatar Configs" in Inspector
+   - Modify Color values
+
+2. Change Avatar Positions:
+   - In Avatar Configs, modify Position values
+   - X = left/right, Y = up/down, Z = forward/back
+
+3. Add More Questions:
+   - Open Assets/Scripts/AIAvatar.cs
+   - Find InitializeKnowledgeBase() method
+   - Add: knowledgeBase.Add("question", "answer");
+
+4. Adjust Movement Speed:
+   - Select Player in Hierarchy
+   - Modify Walk Speed, Run Speed in Inspector
+
+5. Change Interaction Distance:
+   - After avatars spawn, select one
+   - Modify "Interaction Range" value
+
+TESTING CHECKLIST
+-----------------
+□ Project opens in Unity without errors
+□ Scene loads successfully
+□ Classroom environment appears
+□ Three avatars are visible with name tags
+□ Can move with WASD
+□ Can look around with mouse
+□ "Press E" prompt appears near avatars
+□ Question panel opens when pressing E
+□ Can type in the input field
+□ Avatars respond to questions
+□ Speech bubbles appear above avatars
+□ Can close panel with button or Escape
+
+NEXT STEPS
+----------
+1. Explore the classroom
+2. Talk to all three avatars
+3. Try different questions
+4. Customize avatar positions
+5. Add your own questions to the knowledge base
+6. Import your classroom model
+7. Adjust colors and settings
+
+For detailed information, see Assets/README.md
+
+========================================
+Happy Learning in Your Virtual Classroom!
+========================================
